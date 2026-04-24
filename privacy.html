@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Crypto Discipline Tool</title>
+<meta name="description" content="How Crypto Discipline Tool handles your data: everything stays on your device, nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<style>
+  :root {
+    --bg: #0c0e14;
+    --bg-elev: #151822;
+    --bg-elev-2: #1c2030;
+    --border: #252937;
+    --border-strong: #333849;
+    --text: #e6e9ef;
+    --text-muted: #9aa0ae;
+    --text-dim: #6a6f7d;
+    --accent: #0ecb81;
+    --accent-dim: rgba(14, 203, 129, 0.12);
+    --accent-border: rgba(14, 203, 129, 0.35);
+    --danger: #f6465d;
+    --warn: #f0b90b;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --max: 860px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* Nav (same as landing) */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(12, 14, 20, 0.85);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; color: var(--text); }
+  .logo .logo-icon { font-size: 20px; }
+  .nav-back {
+    color: var(--text-muted); font-size: 14px;
+  }
+  .nav-back:hover { color: var(--accent); text-decoration: none; }
+
+  /* Header */
+  .page-header {
+    padding: 70px 0 30px;
+    background:
+      radial-gradient(700px 280px at 50% -40px, rgba(14, 203, 129, 0.06), transparent 60%);
+    text-align: center;
+  }
+  .page-header h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .page-header .updated {
+    color: var(--text-muted); font-size: 14px;
+  }
+  .page-header .shield {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 16px;
+    font-size: 28px;
+    margin-bottom: 18px;
+  }
+
+  /* Summary card */
+  .summary-card {
+    margin: 30px auto 0;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, var(--bg-elev) 0%, var(--bg-elev-2) 100%);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-lg);
+  }
+  .summary-card h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: var(--accent);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 700;
+  }
+  .summary-card p {
+    margin: 0;
+    color: var(--text);
+    font-size: 15.5px;
+  }
+
+  /* Main content */
+  main { padding: 30px 0 70px; }
+  h2.section-h {
+    font-size: 22px; font-weight: 800;
+    margin: 44px 0 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    letter-spacing: -0.01em;
+  }
+  h2.section-h:first-of-type { border-top: none; padding-top: 0; }
+  h3.sub-h {
+    font-size: 16px; font-weight: 700;
+    margin: 26px 0 8px;
+    color: var(--text);
+  }
+  p { margin: 10px 0; color: var(--text); }
+  ul, ol { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin-bottom: 6px; color: var(--text); }
+  li strong { color: var(--text); }
+  p strong, li strong { font-weight: 700; }
+  code {
+    background: var(--bg-elev-2);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    color: #d4d4e0;
+    border: 1px solid var(--border);
+  }
+
+  /* Info boxes */
+  .info {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .info.ok { border-left: 3px solid var(--accent); }
+  .info.warn { border-left: 3px solid var(--warn); }
+  .info.danger { border-left: 3px solid var(--danger); }
+  .info p:first-child { margin-top: 0; }
+  .info p:last-child { margin-bottom: 0; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: var(--radius); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-elev); }
+
+  /* Footer (same as landing) */
+  footer {
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .footer-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    align-items: center;
+  }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-links a { color: var(--text-muted); }
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .page-header { padding: 50px 0 20px; }
+    h2.section-h { font-size: 19px; margin-top: 36px; }
+    .summary-card { padding: 18px 20px; }
+    th, td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Crypto Discipline Tool</a>
+    <a href="index.html" class="nav-back">← Back to home</a>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="container">
+    <div class="shield">🔒</div>
+    <h1>Privacy Policy</h1>
+    <div class="updated">Last updated: April 23, 2026</div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <div class="summary-card">
+      <h2>The short version</h2>
+      <p>
+        We do <strong>not</strong> collect, store, or transmit your trading
+        data. Everything — trades, emotions, checklist answers, AI results,
+        settings — stays on your device. We have no servers. When a feature
+        contacts a third party (your exchange, AI provider, Google, or
+        LemonSqueezy), the call leaves your browser directly, using your
+        own credentials. We are never in the middle.
+      </p>
+    </div>
+
+    <h2 class="section-h">1. Overview</h2>
+    <p>
+      Crypto Discipline Tool is a browser-local Chrome Extension. There is
+      no account to sign up for, no telemetry, no analytics. The entire
+      feature set operates on data that lives only in your browser.
+    </p>
+    <p>
+      Some features need to reach a third-party service (for example, your
+      exchange's API to pull your fills, or an AI provider to analyze a
+      trade). In every such case, the outbound call is made <strong>directly
+      from your browser</strong> to that third party, using credentials you
+      provided. We do not run any intermediate backend.
+    </p>
+
+    <h2 class="section-h">2. Third-Party Services</h2>
+    <p>
+      The extension talks to the following third parties <strong>only when
+      you enable the matching feature</strong>. Each one is optional.
+    </p>
+
+    <h3 class="sub-h">2.1 Exchange APIs — Public Market Data</h3>
+    <p>
+      <strong>Supported exchanges:</strong> Binance, OKX, Bybit, BingX,
+      LBank, Bitget, MEXC
+    </p>
+    <ul>
+      <li><strong>Purpose:</strong> fetching public market data (prices, kline candles, funding rates) for the Market Snapshot feature.</li>
+      <li><strong>Data sent:</strong> standard public API requests. No personal data. No authentication.</li>
+      <li><strong>Data received:</strong> market prices, orderbook depth, funding rates.</li>
+    </ul>
+
+    <h3 class="sub-h">2.2 Exchange Read-Only API Keys — Auto-Sync of Your Trades</h3>
+    <p>
+      <strong>Supported:</strong> Binance, OKX, Bybit, BingX, Bitget, MEXC.
+      (LBank's private futures API is not publicly documented, so auto-sync
+      isn't available on LBank.)
+    </p>
+    <ul>
+      <li><strong>Purpose:</strong> automatically importing your positions and historical fills so you don't have to fill exit details by hand.</li>
+      <li><strong>What we ask for:</strong> API Key + Secret (plus Passphrase for OKX / Bitget). You paste these into the extension.</li>
+      <li><strong>Required permission:</strong> <strong>Read-Only only.</strong> The extension cannot place or cancel orders, transfer funds, or withdraw. We recommend disabling trade and withdraw permissions when you create the key.</li>
+      <li><strong>Encryption:</strong> keys are encrypted with the Web Crypto API (AES-GCM) before being written to <code>chrome.storage.local</code>. They are decrypted only inside the Service Worker, only at the moment an API call is being made.</li>
+      <li><strong>Transmission:</strong> keys are sent only over HTTPS to the corresponding exchange's own endpoint (e.g. <code>api.binance.com</code>). They never reach any server we control.</li>
+      <li><strong>Revocation:</strong> delete the key from the Options page any time. You can also revoke it on the exchange's website.</li>
+    </ul>
+
+    <h3 class="sub-h">2.3 AI Providers — OpenAI / Claude / Gemini</h3>
+    <ul>
+      <li><strong>Purpose:</strong> optional AI analysis features (post-close review, in-holding review, and Edge Finder long-term analysis).</li>
+      <li><strong>Data sent:</strong> only when you manually trigger an analysis. For single-trade reviews we send the position's checklist answers, entry/exit prices, and any market snapshot captured at open time. For Edge Finder, see <a href="#edge-finder">Section 3</a>.</li>
+      <li><strong>Your API key:</strong> you paste your own. Same encryption and isolation as exchange keys (<a href="#section-5">Section 5</a>). Only ever sent to the provider you chose.</li>
+      <li>We never see your key or your data.</li>
+    </ul>
+
+    <h3 class="sub-h">2.4 Google OAuth + Google Sheets — Optional Backup Sync</h3>
+    <ul>
+      <li><strong>Purpose:</strong> mirroring your closed trades to your own Google Sheet so you have a full audit trail outside the browser.</li>
+      <li><strong>OAuth mechanism:</strong> Chrome's <code>chrome.identity</code> API requests your consent through a standard Google login flow.</li>
+      <li><strong>Scopes we request:</strong>
+        <ul>
+          <li><code>spreadsheets</code> — to write rows into a Sheet.</li>
+          <li><code>drive.file</code> — to create a new Sheet the first time you connect. This scope is restricted to files our extension itself creates; we cannot read your other Drive files.</li>
+        </ul>
+      </li>
+      <li><strong>Token storage:</strong> the OAuth access token is managed by Chrome's identity service. Any local reference we keep (e.g. last-sync metadata) is encrypted with Web Crypto and lives in <code>chrome.storage.local</code>.</li>
+      <li><strong>What we can see in your Google account:</strong> only the Sheet this extension created. We cannot read your email, contacts, or any other Drive document.</li>
+      <li><strong>Revocation:</strong> disconnect from the Options page anytime, or revoke access at <code>myaccount.google.com/permissions</code>.</li>
+    </ul>
+
+    <h3 class="sub-h">2.5 LemonSqueezy — License Key Validation</h3>
+    <div class="info ok">
+      <p>
+        <strong>Not active during early access.</strong> While the extension
+        is in Early Access mode (all features free), no license validation
+        call is ever made.
+      </p>
+    </div>
+    <ul>
+      <li><strong>Purpose:</strong> checking whether a paid license key is currently active (for when pricing is introduced after early access).</li>
+      <li><strong>Data sent:</strong> your license key (only if you activated one) and a self-generated instance identifier to <code>api.lemonsqueezy.com</code>.</li>
+      <li><strong>Data NOT sent:</strong> no trading data, no checklist content, no emotion tags, no AI output, no API keys, no personally identifying information.</li>
+    </ul>
+
+    <h3 class="sub-h">2.6 Fear &amp; Greed Index — alternative.me</h3>
+    <ul>
+      <li><strong>Purpose:</strong> fetching the public Crypto Fear &amp; Greed Index as part of the Market Snapshot.</li>
+      <li><strong>Data sent:</strong> none. It's a public endpoint.</li>
+    </ul>
+
+    <h3 class="sub-h">2.7 Finnhub — Economic Events Calendar</h3>
+    <ul>
+      <li><strong>Purpose:</strong> fetching upcoming economic events, also as part of the Market Snapshot.</li>
+      <li><strong>Data sent:</strong> your Finnhub API key and the date range. No trading data.</li>
+    </ul>
+
+    <h2 class="section-h" id="edge-finder">3. Edge Finder &amp; Aggregated Analytics</h2>
+    <p>
+      Edge Finder is an optional AI feature that produces a long-horizon
+      behavioral report across many of your trades. We are deliberate about
+      what it sees:
+    </p>
+    <ul>
+      <li><strong>The AI never sees your raw trades.</strong> Before any request leaves the browser, the extension pre-computes a compact statistical summary — win rate, profit factor, per-emotion win rate, best-hours bucketing, discipline percentages, streak metrics, average holding duration, and so on.</li>
+      <li><strong>That summary</strong> is what gets inserted into the prompt. It contains numbers and category names, not individual entries, symbols-per-trade, timestamps, or prices.</li>
+      <li><strong>Report storage:</strong> the AI's response is saved locally in IndexedDB so you can re-read old analyses. We never see it.</li>
+    </ul>
+
+    <h2 class="section-h">4. Local Data Storage</h2>
+    <p>Everything below lives on your device and is never uploaded.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What</th><th>Where</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trade sessions (checklist answers, intended action, emotion, outcome)</td>
+            <td><code>IndexedDB · checklist_sessions</code></td>
+            <td>One row per Modal interception</td>
+          </tr>
+          <tr>
+            <td>Positions + Orders (Phase 6 lifecycle model)</td>
+            <td><code>IndexedDB · positions, orders</code></td>
+            <td>Full open → close history</td>
+          </tr>
+          <tr>
+            <td>Legacy position entries (prior to Phase 6)</td>
+            <td><code>IndexedDB · position_entries</code></td>
+            <td>Kept for backward compatibility</td>
+          </tr>
+          <tr>
+            <td>Edge Finder history</td>
+            <td><code>IndexedDB · edge_finder_results</code></td>
+            <td>Each past AI report</td>
+          </tr>
+          <tr>
+            <td>Settings (language, checklist config, risk rules, AI settings)</td>
+            <td><code>chrome.storage.local</code></td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>License state (status, expiry)</td>
+            <td><code>chrome.storage.local</code></td>
+            <td>Only if you activate one</td>
+          </tr>
+          <tr>
+            <td><strong>Encrypted API keys</strong> (AI, exchange, Finnhub)</td>
+            <td><code>chrome.storage.local</code> (Web Crypto AES-GCM)</td>
+            <td>See Section 5</td>
+          </tr>
+          <tr>
+            <td>Risk control daily counters (today's loss, consecutive losses, emotion counts, trade count, cooldown)</td>
+            <td><code>chrome.storage.session</code></td>
+            <td><strong>Cleared when the browser closes.</strong> Never persisted, never uploaded.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-h" id="section-5">5. API Key Storage (Detailed)</h2>
+    <p>Three kinds of third-party API credentials may be stored in your browser:</p>
+    <ol>
+      <li><strong>AI provider keys</strong> (OpenAI / Claude / Gemini) — for AI analysis features.</li>
+      <li><strong>Exchange API keys + secrets</strong> (Binance / OKX / Bybit / BingX / Bitget / MEXC) — for auto-sync of your trades. OKX and Bitget additionally require a passphrase.</li>
+      <li><strong>Finnhub key</strong> — for the economic events calendar.</li>
+    </ol>
+    <p>All three kinds are treated the same way:</p>
+    <ul>
+      <li><strong>Encrypted at rest</strong> with the Web Crypto API (AES-GCM, per-install key derived on first run).</li>
+      <li><strong>Stored in <code>chrome.storage.local</code></strong> — never in plaintext.</li>
+      <li><strong>Decrypted only inside the Service Worker</strong>, only at the moment the specific outbound call is being made.</li>
+      <li><strong>Transmitted only to the corresponding service's official endpoint</strong> over HTTPS. They never reach any server we control.</li>
+      <li><strong>Never logged</strong>, never included in telemetry (we have no telemetry).</li>
+      <li><strong>Deletable at any time</strong> from the Options page.</li>
+    </ul>
+    <div class="info warn">
+      <p>
+        <strong>Recommendation:</strong> create Read-Only exchange keys
+        (no trade, no withdraw permission) and store AI keys with conservative
+        quotas. These are your keys — we can't enforce best practices on
+        your behalf.
+      </p>
+    </div>
+
+    <h2 class="section-h">6. Data Retention</h2>
+    <p>Everything stays on your device until <strong>you</strong> remove it:</p>
+    <ul>
+      <li>Manually deleting entries from the Options page</li>
+      <li>Uninstalling the extension</li>
+      <li>Clearing your browser's storage for the extension</li>
+    </ul>
+    <p>
+      We have no retention period to define because we never have the data
+      in the first place.
+    </p>
+
+    <h2 class="section-h">7. Data Export &amp; Sync</h2>
+    <p>Two ways to get your data out — both driven by you, never automatic uploads to a server we control:</p>
+    <ul>
+      <li><strong>CSV export</strong> — the Options page has an "Export Trading Journal" button. A file is generated locally and downloaded.</li>
+      <li><strong>Google Sheet sync</strong> — see Section 2.4. The destination is your own Sheet; we only write to the spreadsheet you connect.</li>
+    </ul>
+    <p>You can do either, both, or neither.</p>
+
+    <h2 class="section-h">8. Permissions the Extension Requests</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>storage</code> + <code>unlimitedStorage</code></td>
+            <td>Local trade history and settings</td>
+          </tr>
+          <tr>
+            <td><code>identity</code></td>
+            <td>Google OAuth for the optional Sheet sync</td>
+          </tr>
+          <tr>
+            <td><code>alarms</code></td>
+            <td>Scheduling the optional daily auto-sync</td>
+          </tr>
+          <tr>
+            <td>Host permissions on exchange domains</td>
+            <td>Injecting the content script so the order-button interception can work</td>
+          </tr>
+          <tr>
+            <td>Host permissions on API endpoints (exchanges, AI providers, Google, LemonSqueezy)</td>
+            <td>Making the outbound calls described above, directly from your browser</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      We do not request <code>tabs</code>, <code>cookies</code>,
+      <code>webNavigation</code>, or any permission that would let us see
+      unrelated browsing activity.
+    </p>
+
+    <h2 class="section-h">9. Children's Privacy</h2>
+    <p>
+      Crypto trading is not suitable for minors, and neither is this
+      extension. It is not intended for users under 18.
+    </p>
+
+    <h2 class="section-h">10. Changes to This Policy</h2>
+    <p>
+      Any material change to this policy will be reflected in this file and
+      in the version shown in the Chrome Web Store listing. The "Last
+      updated" date at the top will also change.
+    </p>
+
+    <h2 class="section-h">11. Contact</h2>
+    <p>
+      For any privacy questions or requests, email us using the
+      <a href="#" id="feedback-link">Submit Feedback</a> button (opens your
+      email client). We read every message.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Crypto Discipline Tool · Built by a trader, for traders.</div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://chromewebstore.google.com/detail/cabboophccampcgmpcnjcfidcaichkee" target="_blank" rel="noopener">Chrome Web Store</a>
+      <a href="#" id="footer-feedback-link">Submit Feedback</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Build mailto hrefs at page load so clicks use the browser's native
+  // mailto handling. We keep the raw email out of the HTML source (spam
+  // scrapers only see the rendered DOM if they actually run JS) by
+  // concatenating user + domain here.
+  (function wireFeedback() {
+    const user = 'zscf321123';
+    const domain = 'gmail.com';
+    const inlineSubject = encodeURIComponent('Crypto Discipline Tool Privacy');
+    const footerSubject = encodeURIComponent('Crypto Discipline Tool Feedback');
+
+    const inline = document.getElementById('feedback-link');
+    if (inline) inline.href = `mailto:${user}@${domain}?subject=${inlineSubject}`;
+
+    const footer = document.getElementById('footer-feedback-link');
+    if (footer) footer.href = `mailto:${user}@${domain}?subject=${footerSubject}`;
+  })();
+</script>
+
+</body>
+</html>
